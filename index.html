@@ -1,172 +1,231 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f1115">
-<title>AC Kamar</title>
+<meta name="theme-color" content="#0e1014">
+<title>AC Kamar Topher</title>
 <style>
 :root{
-  --bg:#f4f5f7;--card:#ffffff;--ink:#14171c;--muted:#6b7280;--line:#e3e6ea;
-  --accent:#2563eb;--accent-ink:#ffffff;--on:#16a34a;--off:#9ca3af;--bad:#dc2626;--chip:#eef0f3;
+  --bg:#f3f4f6;--card:#ffffff;--ink:#111418;--muted:#6b7280;--faint:#9aa1ab;--line:#e4e7eb;--chip:#f0f2f5;
+  --accent:#2f6fed;--accent-soft:rgba(47,111,237,.12);--on:#16a34a;--on-soft:rgba(22,163,74,.12);--bad:#dc2626;
+  --red:#ef4444;--yellow:#eab308;--green:#22c55e;--shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0f1115;--card:#181b21;--ink:#eceef2;--muted:#9aa1ad;--line:#272b33;
-  --accent:#4f8cff;--accent-ink:#0b1220;--on:#34d058;--off:#5b616c;--bad:#f87171;--chip:#232730}
+  :root{--bg:#0e1014;--card:#171a20;--ink:#eef0f3;--muted:#9aa1ad;--faint:#6b7280;--line:#262a32;--chip:#20242c;
+  --accent:#5b8dff;--accent-soft:rgba(91,141,255,.16);--on:#34d058;--on-soft:rgba(52,208,88,.14);--bad:#f87171;--shadow:none}
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-main{max-width:460px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;margin:4px 0 16px}
-h1{font-size:20px;font-weight:600;margin:0}
-.badges{display:flex;gap:8px}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);
-  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--off)}
-.badge.ok .dot{background:var(--on)}
-.badge.bad .dot{background:var(--bad)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:480px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
 .hidden{display:none!important}
-
-form label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
-form input[type=text],form input[type=password]{width:100%;padding:12px;font-size:16px;color:var(--ink);
-  background:var(--bg);border:1px solid var(--line);border-radius:10px}
-.check{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:14px;color:var(--muted)}
-.hint{font-size:12px;color:var(--muted);margin:12px 0 0}
-.err{color:var(--bad);font-size:14px;margin:12px 0 0;min-height:1em}
 button{font:inherit;color:inherit;cursor:pointer}
-.primary{width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:var(--accent);
-  color:var(--accent-ink);font-weight:600}
+button:disabled{cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.title{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted);margin:0 0 12px;text-transform:uppercase}
 
-.power{display:flex;flex-direction:column;align-items:center;gap:6px}
-#btnPower{width:132px;height:132px;border-radius:50%;border:6px solid var(--off);background:transparent;
-  display:flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s}
-#btnPower svg{width:52px;height:52px;stroke:var(--off);transition:stroke .2s}
-#btnPower.on{border-color:var(--on);background:color-mix(in srgb,var(--on) 12%,transparent)}
+#login{min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center}
+.login-box{width:100%;max-width:380px}
+.brand{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:22px}
+.logo{width:56px;height:56px;border-radius:16px;background:var(--accent);display:flex;align-items:center;justify-content:center}
+.logo svg{width:30px;height:30px;stroke:#fff}
+.brand h1{font-size:22px;font-weight:650;margin:0}
+.field{display:block;margin-bottom:14px}
+.field span{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:6px}
+.field input{width:100%;padding:12px 14px;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;outline:none}
+.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);cursor:pointer}
+.check input{width:16px;height:16px;accent-color:var(--accent)}
+.primary{width:100%;margin-top:18px;padding:13px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-weight:600}
+.primary:disabled{opacity:.6}
+.err{color:var(--bad);font-size:14px;margin-top:12px;min-height:1.3em;text-align:center}
+
+header{display:flex;align-items:center;justify-content:space-between;margin:2px 0 16px}
+header h1{font-size:21px;font-weight:650;margin:0}
+.pills{display:flex;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.pill.ok .dot{background:var(--on)}
+.pill.bad .dot{background:var(--bad)}
+
+.hero{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#btnPower{width:88px;height:88px;flex:none;border-radius:50%;border:2px solid var(--line);background:var(--chip);display:flex;align-items:center;justify-content:center;transition:all .2s}
+#btnPower svg{width:36px;height:36px;stroke:var(--faint);transition:stroke .2s}
+#btnPower.on{border-color:var(--on);background:var(--on-soft)}
 #btnPower.on svg{stroke:var(--on)}
-#btnPower:disabled{opacity:.5;cursor:default}
-#powerLabel{font-size:14px;color:var(--muted);min-height:1.4em}
+#btnPower:disabled{opacity:.5}
+.status h2{font-size:24px;font-weight:650;margin:0}
+.status p{margin:2px 0 0;color:var(--muted);font-size:14px}
 
-.temp{display:flex;align-items:center;justify-content:center;gap:22px;margin:22px 0 6px}
-.temp .val{font-size:56px;font-weight:600;line-height:1;min-width:120px;text-align:center}
-.temp .val small{font-size:22px;font-weight:500;color:var(--muted)}
-.step{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--chip);font-size:26px;line-height:1}
-.step:disabled{opacity:.4}
+.temp{display:flex;align-items:center;justify-content:space-between;margin:22px 0 4px;padding:14px;border-radius:14px;background:var(--chip)}
+.temp .val{font-size:52px;font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.temp .val small{font-size:20px;font-weight:500;color:var(--muted);margin-left:2px}
+.temp .lbl{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+.step{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:24px;line-height:1}
+.step:disabled{opacity:.35}
 
 .group{margin-top:18px}
-.group h2{font-size:13px;font-weight:500;color:var(--muted);margin:0 0 8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--chip);font-size:14px}
-.chip.sel{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
-.chip:disabled{opacity:.45;cursor:default}
+.group h3{font-size:13px;font-weight:500;color:var(--muted);margin:0 0 8px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:12px;background:var(--chip)}
+.seg button{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 6px;border:0;border-radius:9px;background:transparent;font-size:14px;font-weight:500;color:var(--muted);transition:background .15s,color .15s}
+.seg button svg{width:16px;height:16px;stroke:currentColor}
+.seg button.sel{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button:disabled{opacity:.45}
 
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
-.tile .n{font-size:24px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px;box-shadow:var(--shadow)}
 .tile .l{font-size:12px;color:var(--muted)}
-.tile.stale .n{color:var(--muted)}
-.upd{font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0}
-.foot{display:flex;justify-content:center;margin-top:10px}
-.judul{font-size:15px;font-weight:600;margin:0 0 12px}
-input[type=range]{width:100%;accent-color:var(--accent)}
-.link{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;padding:8px}
+.tile .n{font-size:22px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+.tile.stale .n{color:var(--faint)}
+
+.chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.kpi .big{font-size:26px;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:13px;color:var(--muted);margin-top:4px}
+.range{display:flex;gap:4px;padding:3px;border-radius:10px;background:var(--chip)}
+.range button{border:0;background:transparent;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:600;color:var(--muted)}
+.range button.sel{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.chart{position:relative;height:210px;touch-action:pan-y}
+.chart svg{display:block;width:100%;height:100%}
+.chart .axis{font-size:10px;fill:var(--faint)}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--card);font-size:12px;padding:6px 9px;border-radius:8px;white-space:nowrap;transform:translateX(-50%)}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:0;border-top:2px solid var(--accent);vertical-align:middle;margin-right:6px}
+.legend i.t{border-top:2px dashed var(--on)}
+.legend i.a{height:8px;border:0;background:var(--on-soft);border-radius:2px}
+.empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:13px}
+
+.ledrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ledbtn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--chip);font-size:14px;font-weight:500}
+.ledbtn .sw{width:10px;height:10px;border-radius:50%;opacity:.35}
+.ledbtn.sel{border-color:currentColor}
+.ledbtn.sel .sw{opacity:1;box-shadow:0 0 8px currentColor}
+.ledbtn:disabled{opacity:.45}
+.slider{display:flex;align-items:center;gap:12px}
+.slider input{flex:1;accent-color:var(--accent)}
+.slider output{min-width:42px;text-align:right;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.toggle{display:flex;align-items:center;justify-content:space-between;margin-top:18px;font-size:14px}
+.switch{position:relative;width:44px;height:26px;flex:none}
+.switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.switch span{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:background .2s}
+.switch span::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.switch input:checked+span{background:var(--accent)}
+.switch input:checked+span::after{transform:translateX(18px)}
+.switch input:disabled+span{opacity:.5}
+.foot{display:flex;justify-content:center;margin-top:6px}
+.link{background:none;border:0;color:var(--muted);font-size:14px;padding:10px}
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <h1>AC Kamar</h1>
-    <div class="badges">
-      <span class="badge" id="bBroker"><span class="dot"></span><span>Broker</span></span>
-      <span class="badge" id="bDevice"><span class="dot"></span><span>Alat</span></span>
+  <section id="login">
+    <div class="login-box">
+      <div class="brand">
+        <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18"/><path d="m9 3 3 3 3-3M9 21l3-3 3 3"/></svg></div>
+        <h1>Sign in</h1>
+      </div>
+      <form class="card" id="formLogin" autocomplete="on">
+        <label class="field"><span>Username</span>
+          <input id="user" type="text" autocomplete="username" autocapitalize="characters" autocorrect="off" spellcheck="false"></label>
+        <label class="field"><span>Password</span>
+          <input id="pass" type="password" autocomplete="current-password"></label>
+        <label class="check"><input id="remember" type="checkbox" checked> Keep me signed in</label>
+        <button class="primary" id="btnLogin" type="submit">Sign in</button>
+        <div class="err" id="loginErr"></div>
+      </form>
     </div>
-  </header>
-
-  <section class="card" id="login">
-    <form id="formLogin" autocomplete="on">
-      <label for="host">Alamat broker</label>
-      <input id="host" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false">
-      <label for="user">Username</label>
-      <input id="user" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
-      <label for="pass">Password</label>
-      <input id="pass" type="password" autocomplete="current-password">
-      <label class="check"><input id="remember" type="checkbox" checked> Ingat di perangkat ini</label>
-      <button class="primary" type="submit">Hubungkan</button>
-      <div class="err" id="loginErr"></div>
-      <p class="hint">Sebaiknya pakai username khusus dashboard yang hanya boleh mengakses topik <b>rumah/ac/#</b>.</p>
-    </form>
   </section>
 
   <section id="panel" class="hidden">
+    <header>
+      <h1>AC Kamar Topher</h1>
+      <div class="pills">
+        <span class="pill" id="pServer"><span class="dot"></span><span>Server</span></span>
+        <span class="pill" id="pDevice"><span class="dot"></span><span>Device</span></span>
+      </div>
+    </header>
+
     <div class="card">
-      <div class="power">
-        <button id="btnPower" disabled aria-label="Nyalakan atau matikan AC">
+      <div class="hero">
+        <div class="status">
+          <h2 id="powerTitle">—</h2>
+          <p id="powerSub">Connecting…</p>
+        </div>
+        <button id="btnPower" disabled aria-label="Power">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8"/><path d="M6.3 6.6a8 8 0 1 0 11.4 0"/></svg>
         </button>
-        <div id="powerLabel">Menunggu alat…</div>
       </div>
       <div class="temp">
-        <button class="step" id="btnMin" aria-label="Turunkan suhu" disabled>−</button>
-        <div class="val"><span id="tempVal">--</span><small>°C</small></div>
-        <button class="step" id="btnPlus" aria-label="Naikkan suhu" disabled>+</button>
+        <button class="step" id="btnMin" aria-label="Decrease temperature" disabled>−</button>
+        <div><div class="val"><span id="tempVal">--</span><small>°C</small></div><div class="lbl">Target</div></div>
+        <button class="step" id="btnPlus" aria-label="Increase temperature" disabled>+</button>
       </div>
       <div class="group">
-        <h2>Mode</h2>
-        <div class="chips" id="modes"></div>
+        <h3>Mode</h3>
+        <div class="seg" id="modes"></div>
       </div>
       <div class="group">
-        <h2>Kipas</h2>
-        <div class="chips" id="fans"></div>
+        <h3>Fan speed</h3>
+        <div class="seg" id="fans"></div>
       </div>
-    </div>
-
-    <div class="card" id="cardLed">
-      <h2 class="judul">LED alat</h2>
-      <div class="chips" id="leds"></div>
-      <div class="group">
-        <h2>Manual</h2>
-        <div class="chips" id="ledManual"></div>
-      </div>
-      <div class="group">
-        <h2>Kecerahan <span id="cerahVal">100</span>%</h2>
-        <input type="range" id="cerah" min="5" max="100" value="100" disabled>
-      </div>
-      <label class="check"><input id="malam" type="checkbox" disabled> Redup otomatis saat kamar gelap</label>
-      <p class="hint">Efek berhenti sendiri setelah 30 detik. “Mati” dan “Manual” bertahan sampai kamu pilih Normal.</p>
     </div>
 
     <div class="tiles">
-      <div class="tile stale" id="tSuhu"><div class="n">--</div><div class="l">Suhu kamar</div></div>
-      <div class="tile stale" id="tLembap"><div class="n">--</div><div class="l">Kelembapan</div></div>
-      <div class="tile stale" id="tLux"><div class="n">--</div><div class="l">Cahaya (lx)</div></div>
+      <div class="tile stale" id="tSuhu"><div class="l">Room</div><div class="n">--</div></div>
+      <div class="tile stale" id="tLembap"><div class="l">Humidity</div><div class="n">--</div></div>
+      <div class="tile stale" id="tLux"><div class="l">Light</div><div class="n">--</div></div>
     </div>
-    <p class="upd" id="upd">Menunggu data sensor…</p>
-    <div class="foot"><button class="link" id="btnLogout">Ganti akun / keluar</button></div>
+
+    <div class="card">
+      <div class="chart-head">
+        <div class="kpi"><div class="big" id="kpiBig">--</div><div class="sub" id="kpiSub">Time to target</div></div>
+        <div class="range" id="range">
+          <button data-r="30">30M</button><button data-r="60" class="sel">1H</button><button data-r="180">3H</button>
+        </div>
+      </div>
+      <div class="chart" id="chart"><svg id="svg"></svg><div class="tip hidden" id="tip"></div><div class="empty" id="empty">No data yet</div></div>
+      <div class="legend"><span><i></i>Room</span><span><i class="t"></i>Target</span><span><i class="a"></i>AC on</span></div>
+    </div>
+
+    <div class="card">
+      <h2 class="title">LED</h2>
+      <div class="seg" id="leds"></div>
+      <div class="group">
+        <h3>Manual</h3>
+        <div class="ledrow" id="ledManual"></div>
+      </div>
+      <div class="group">
+        <h3>Brightness</h3>
+        <div class="slider"><input type="range" id="cerah" min="5" max="100" value="100" disabled><output id="cerahVal">100%</output></div>
+      </div>
+      <div class="toggle"><span>Auto off in the dark</span><label class="switch"><input id="malam" type="checkbox" disabled><span></span></label></div>
+    </div>
+
+    <div class="foot"><button class="link" id="btnLogout">Sign out</button></div>
   </section>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
 // LOGIKA-MULAI
-const TOPIK = { cmd: 'rumah/ac/cmd', state: 'rumah/ac/state', sensor: 'rumah/ac/sensor', online: 'rumah/ac/online',
-  led: 'rumah/ac/led', cerah: 'rumah/ac/ledcerah', malam: 'rumah/ac/ledmalam' };
-const MODE_NAMA = { cool: 'Dingin', dry: 'Kering', fan: 'Kipas', heat: 'Panas', auto: 'Auto' };
-const MODE_KODE = { 0: 'auto', 2: 'dry', 3: 'cool', 4: 'heat', 6: 'fan' };
-const KIPAS_NAMA = { auto: 'Auto', quiet: 'Senyap', 1: '1', 2: '2', 3: '3', 4: '4', 5: '5' };
-const KIPAS_KODE = { 10: 'auto', 11: 'quiet', 1: '1', 2: '2', 3: '3', 4: '4', 5: '5' };
+const HOST = 'gef7822a.ala.asia-southeast1.emqxsl.com';
+const TOPIK = { cmd: 'rumah/ac/cmd', state: 'rumah/ac/state', sensor: 'rumah/ac/sensor', riwayat: 'rumah/ac/riwayat',
+  online: 'rumah/ac/online', led: 'rumah/ac/led', cerah: 'rumah/ac/ledcerah', malam: 'rumah/ac/ledmalam' };
+const MODE = { cool: 'Cool', dry: 'Dry', fan: 'Fan' };
+const MODE_KODE = { 2: 'dry', 3: 'cool', 6: 'fan' };
+const KIPAS = { 1: '1', 3: '3', 5: '5' };
+const LED = { normal: 'Normal', sequential: 'Sequential', breath: 'Breath', off: 'Off' };
+const MANUAL = { 0: 'Red', 1: 'Yellow', 2: 'Green' };
 const SUHU_MIN = 18, SUHU_MAX = 32;
-const LED_NAMA = { normal: 'Normal', chase: 'Gantian', napas: 'Napas', polisi: 'Polisi', pesta: 'Pesta', semua: 'Semua kedip', mati: 'Mati' };
-const LED_MANUAL_NAMA = { 0: 'Merah', 1: 'Kuning', 2: 'Hijau' };
 
 function bacaState(teks) {
   try {
     const o = JSON.parse(teks);
-    const mode = MODE_KODE[o.mode];
-    const kipas = KIPAS_KODE[o.fan];
     const temp = Number(o.temp);
-    if (!mode || !kipas || !Number.isFinite(temp)) return null;
-    return { power: !!o.power, temp, mode, kipas };
+    if (!Number.isFinite(temp)) return null;
+    return { power: !!o.power, temp, mode: MODE_KODE[o.mode] || null, kipas: KIPAS[o.fan] ? String(o.fan) : null };
   } catch (e) { return null; }
 }
 
@@ -179,163 +238,291 @@ function bacaSensor(teks) {
   } catch (e) { return null; }
 }
 
-function jepitSuhu(n) { return Math.min(SUHU_MAX, Math.max(SUHU_MIN, Math.round(n))); }
-function perintahPower(nyala) { return nyala ? 'on' : 'off'; }
-function perintahSuhu(n) { return 'temp=' + jepitSuhu(n); }
-function perintahMode(m) { return MODE_NAMA[m] ? 'mode=' + m : null; }
-function perintahKipas(k) { return KIPAS_NAMA[k] ? 'fan=' + k : null; }
-function perintahLed(k) { return LED_NAMA[k] ? k : null; }
-function perintahManual(m) { return 'manual=' + m.map((b) => (b ? 1 : 0)).join(''); }
-function jepitCerah(n) { return Math.min(100, Math.max(5, Math.round(n))); }
-function umurTeks(ms) {
-  const d = Math.max(0, Math.round(ms / 1000));
-  if (d < 60) return d + ' dtk lalu';
-  if (d < 3600) return Math.floor(d / 60) + ' mnt lalu';
-  return Math.floor(d / 3600) + ' jam lalu';
+function bacaRiwayat(teks, diterima) {
+  try {
+    const o = JSON.parse(teks);
+    if (!Array.isArray(o.s) || !Array.isArray(o.g) || o.s.length !== o.g.length) return null;
+    const step = (Number(o.i) || 60) * 1000;
+    const akhir = o.t ? o.t * 1000 : diterima;
+    const n = o.s.length;
+    return o.s.map((s, k) => ({ t: akhir - (n - 1 - k) * step, s: s === null ? null : s / 10, g: Number(o.g[k]) || 0 }));
+  } catch (e) { return null; }
 }
+
+function gabungTitik(riwayat, live) {
+  const akhir = riwayat.length ? riwayat[riwayat.length - 1].t : -Infinity;
+  return riwayat.concat(live.filter((p) => p.t > akhir));
+}
+
+function waktuTarget(titik, now) {
+  if (!titik.length) return null;
+  const last = titik[titik.length - 1];
+  if (!last.g) return { status: 'off' };
+  let a = titik.length - 1;
+  while (a > 0 && titik[a - 1].g === last.g) a--;
+  const mulai = titik[a].t;
+  const pertama = titik.slice(a).find((p) => p.s !== null);
+  if (!pertama) return { status: 'wait', target: last.g, menit: Math.round((now - mulai) / 60000) };
+  const turun = pertama.s > last.g;
+  const sampai = titik.slice(a).find((p) => p.s !== null && (turun ? p.s <= last.g : p.s >= last.g));
+  const terakhir = [...titik].reverse().find((p) => p.s !== null);
+  if (sampai) return { status: 'reached', target: last.g, menit: Math.round((sampai.t - mulai) / 60000), sebagian: a === 0 };
+  return { status: 'running', target: last.g, menit: Math.round((now - mulai) / 60000), sisa: Math.abs(terakhir.s - last.g), sebagian: a === 0 };
+}
+
+function durasiTeks(m) {
+  if (m < 60) return m + ' min';
+  return Math.floor(m / 60) + ' h ' + (m % 60) + ' min';
+}
+
+function bacaLed(teks) {
+  const p = teks.trim().toLowerCase();
+  const m = /^manual=([01])([01])([01])$/.exec(p);
+  if (m) return { efek: 'manual', mask: [+m[1], +m[2], +m[3]] };
+  if (LED[p]) return { efek: p, mask: [0, 0, 0] };
+  return null;
+}
+
+function jepitSuhu(n) { return Math.min(SUHU_MAX, Math.max(SUHU_MIN, Math.round(n))); }
+function jepitCerah(n) { return Math.min(100, Math.max(5, Math.round(n))); }
+function perintahManual(m) { return 'manual=' + m.map((b) => (b ? 1 : 0)).join(''); }
 // LOGIKA-SELESAI
 
 const $ = (id) => document.getElementById(id);
-const KUNCI = 'ac-dashboard-login';
-const HOST_DEFAULT = 'gef7822a.ala.asia-southeast1.emqxsl.com';
+const KUNCI = 'ac-topher-session';
+const IKON = {
+  cool: '<path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18"/>',
+  dry: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+  fan: '<circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 1-7 4-7s2 5-2 7M14 12c4 0 7 1 7 4s-5 2-7-2M12 14c0 4-1 7-4 7s-2-5 2-7M10 12c-4 0-7-1-7-4s5-2 7 2"/>'
+};
 
-let klien = null;
-let state = null;
-let sensor = null;
-let sensorAt = 0;
-let alatOnline = null;
-let targetSuhu = null;
-let timerSuhu = null;
-let menunggu = false;
-let maskManual = [0, 0, 0];
-let timerCerah = null;
-let timerMenunggu = null;
+let klien = null, state = null, sensor = null, sensorAt = 0, alatOnline = null;
+let targetSuhu = null, timerSuhu = null, menunggu = false, timerMenunggu = null, timerCerah = null;
+let ledEfek = 'normal', maskManual = [0, 0, 0];
+let riwayat = [], live = [], rentang = 60, gagalLogin = false;
 
-function simpanLogin(o) { try { localStorage.setItem(KUNCI, JSON.stringify(o)); } catch (e) {} }
-function bacaLogin() { try { return JSON.parse(localStorage.getItem(KUNCI) || 'null'); } catch (e) { return null; } }
-function hapusLogin() { try { localStorage.removeItem(KUNCI); } catch (e) {} }
+function simpanSesi(o) { try { localStorage.setItem(KUNCI, JSON.stringify(o)); } catch (e) {} }
+function bacaSesi() { try { return JSON.parse(localStorage.getItem(KUNCI) || 'null'); } catch (e) { return null; } }
+function hapusSesi() { try { localStorage.removeItem(KUNCI); } catch (e) {} }
+const tersambung = () => !!(klien && klien.connected);
 
-function setBadge(el, status) {
-  el.classList.remove('ok', 'bad');
-  if (status) el.classList.add(status);
-}
-
-function buatChips(wadah, daftar, urutan, aksi) {
+function buatSeg(wadah, daftar, aksi, ikon) {
   wadah.innerHTML = '';
-  urutan.forEach((k) => {
+  Object.keys(daftar).forEach((k) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'chip';
     b.dataset.k = k;
-    b.textContent = daftar[k];
+    b.innerHTML = (ikon && ikon[k] ? '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ikon[k] + '</svg>' : '') + daftar[k];
     b.addEventListener('click', () => aksi(k));
     wadah.appendChild(b);
   });
 }
 
 function kirim(teks) {
-  if (!klien || !klien.connected || !teks) return;
+  if (!tersambung() || !teks) return;
   klien.publish(TOPIK.cmd, teks);
   menunggu = true;
   clearTimeout(timerMenunggu);
-  timerMenunggu = setTimeout(() => { menunggu = false; gambar(); }, 5000);
+  timerMenunggu = setTimeout(() => { menunggu = false; gambar(); }, 6000);
   gambar();
 }
 
 function kirimLed(teks) {
-  if (!klien || !klien.connected || !teks) return;
-  klien.publish(TOPIK.led, teks);
+  if (tersambung()) klien.publish(TOPIK.led, teks, { retain: true });
 }
 
+function setPill(el, s) { el.classList.remove('ok', 'bad'); if (s) el.classList.add(s); }
+
 function gambar() {
-  const siap = !!state && klien && klien.connected;
-  const tersambung = !!(klien && klien.connected);
-  document.querySelectorAll('#leds .chip').forEach((c) => { c.disabled = !tersambung; });
-  document.querySelectorAll('#ledManual .chip').forEach((c) => {
-    c.disabled = !tersambung;
-    c.classList.toggle('sel', maskManual[c.dataset.k] === 1);
-  });
-  $('cerah').disabled = !tersambung;
-  $('malam').disabled = !tersambung;
+  const on = tersambung();
+  const siap = on && !!state && alatOnline !== false;
+
+  setPill($('pServer'), on ? 'ok' : 'bad');
+  setPill($('pDevice'), alatOnline === true ? 'ok' : alatOnline === false ? 'bad' : null);
+
   const btn = $('btnPower');
   btn.disabled = !siap;
   btn.classList.toggle('on', !!(state && state.power));
-  if (!state) $('powerLabel').textContent = 'Menunggu alat…';
-  else if (menunggu) $('powerLabel').textContent = 'Mengirim…';
-  else $('powerLabel').textContent = state.power ? 'AC menyala' : 'AC mati';
+  $('powerTitle').textContent = state ? (state.power ? 'On' : 'Off') : '—';
+  if (!on) $('powerSub').textContent = 'Connecting…';
+  else if (alatOnline === false) $('powerSub').textContent = 'Device offline';
+  else if (!state) $('powerSub').textContent = 'Waiting for device…';
+  else if (menunggu) $('powerSub').textContent = 'Sending…';
+  else $('powerSub').textContent = [state.mode ? MODE[state.mode] : null, state.kipas ? 'Fan ' + state.kipas : null].filter(Boolean).join(' · ') || 'Ready';
 
-  const tampilSuhu = targetSuhu !== null ? targetSuhu : (state ? state.temp : null);
-  $('tempVal').textContent = tampilSuhu === null ? '--' : tampilSuhu;
-  $('btnMin').disabled = !siap || tampilSuhu <= SUHU_MIN;
-  $('btnPlus').disabled = !siap || tampilSuhu >= SUHU_MAX;
+  const t = targetSuhu !== null ? targetSuhu : (state ? state.temp : null);
+  $('tempVal').textContent = t === null ? '--' : t;
+  $('btnMin').disabled = !siap || t <= SUHU_MIN;
+  $('btnPlus').disabled = !siap || t >= SUHU_MAX;
 
-  document.querySelectorAll('#modes .chip').forEach((c) => {
-    c.disabled = !siap;
-    c.classList.toggle('sel', !!state && state.mode === c.dataset.k);
+  document.querySelectorAll('#modes button').forEach((b) => { b.disabled = !siap; b.classList.toggle('sel', !!state && state.mode === b.dataset.k); });
+  document.querySelectorAll('#fans button').forEach((b) => { b.disabled = !siap; b.classList.toggle('sel', !!state && state.kipas === b.dataset.k); });
+  document.querySelectorAll('#leds button').forEach((b) => { b.disabled = !on; b.classList.toggle('sel', ledEfek === b.dataset.k); });
+  document.querySelectorAll('#ledManual button').forEach((b) => { b.disabled = !on; b.classList.toggle('sel', ledEfek === 'manual' && maskManual[b.dataset.k] === 1); });
+  $('cerah').disabled = !on;
+  $('malam').disabled = !on;
+
+  const basi = !sensor || Date.now() - sensorAt > 40000;
+  [['tSuhu', sensor ? sensor.suhu.toFixed(1) + '°' : '--'],
+   ['tLembap', sensor ? Math.round(sensor.lembap) + '%' : '--'],
+   ['tLux', sensor ? Math.round(sensor.lux) + ' lx' : '--']].forEach(([id, teks]) => {
+    $(id).querySelector('.n').textContent = teks;
+    $(id).classList.toggle('stale', basi);
   });
-  document.querySelectorAll('#fans .chip').forEach((c) => {
-    c.disabled = !siap;
-    c.classList.toggle('sel', !!state && state.kipas === c.dataset.k);
-  });
-
-  setBadge($('bBroker'), klien && klien.connected ? 'ok' : 'bad');
-  setBadge($('bDevice'), alatOnline === true ? 'ok' : alatOnline === false ? 'bad' : null);
-
-  const ada = !!sensor;
-  const basi = !ada || Date.now() - sensorAt > 40000;
-  [['tSuhu', ada ? sensor.suhu.toFixed(1) + '°' : '--'],
-   ['tLembap', ada ? Math.round(sensor.lembap) + '%' : '--'],
-   ['tLux', ada ? Math.round(sensor.lux) : '--']].forEach(([id, teks]) => {
-    const t = $(id);
-    t.querySelector('.n').textContent = teks;
-    t.classList.toggle('stale', basi);
-  });
-  $('upd').textContent = ada ? 'Sensor diperbarui ' + umurTeks(Date.now() - sensorAt) : 'Menunggu data sensor…';
 }
 
-function hubungkan(login) {
+function titikGrafik() { return gabungTitik(riwayat, live); }
+
+function gambarKpi() {
+  const w = waktuTarget(titikGrafik(), Date.now());
+  const big = $('kpiBig'), sub = $('kpiSub');
+  if (!w) { big.textContent = '--'; sub.textContent = 'Time to target'; return; }
+  if (w.status === 'off') { big.textContent = 'AC off'; sub.textContent = 'Time to target'; return; }
+  const pre = w.sebagian ? '> ' : '';
+  if (w.status === 'reached') { big.textContent = pre + durasiTeks(w.menit); sub.textContent = 'Reached ' + w.target + '°C'; return; }
+  if (w.status === 'wait') { big.textContent = pre + durasiTeks(w.menit); sub.textContent = 'Running · target ' + w.target + '°C'; return; }
+  big.textContent = pre + durasiTeks(w.menit);
+  sub.textContent = w.sisa.toFixed(1) + '° to ' + w.target + '°C';
+}
+
+let geo = null;
+function gambarGrafik() {
+  gambarKpi();
+  const box = $('chart'), svg = $('svg');
+  const W = box.clientWidth, H = box.clientHeight;
+  if (!W) return;
+  const now = Date.now(), x0 = now - rentang * 60000;
+  const semua = titikGrafik();
+  const pts = semua.filter((p) => p.t >= x0 - 60000);
+  const suhu = pts.filter((p) => p.s !== null);
+  $('empty').classList.toggle('hidden', suhu.length > 1);
+  if (suhu.length < 2) { svg.innerHTML = ''; geo = null; return; }
+
+  const nilai = suhu.map((p) => p.s).concat(pts.filter((p) => p.g).map((p) => p.g));
+  let lo = Math.floor(Math.min(...nilai) - 0.5), hi = Math.ceil(Math.max(...nilai) + 0.5);
+  if (hi - lo < 3) { const m = (hi + lo) / 2; lo = Math.floor(m - 1.5); hi = lo + 3; }
+  const L = 30, R = 8, T = 10, B = 22;
+  const X = (t) => L + (t - x0) / (now - x0) * (W - L - R);
+  const Yv = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
+  let h = '';
+
+  const langkah = hi - lo > 8 ? 2 : 1;
+  for (let v = Math.ceil(lo / langkah) * langkah; v <= hi; v += langkah) {
+    h += `<line class="grid" x1="${L}" x2="${W - R}" y1="${Yv(v)}" y2="${Yv(v)}"/><text class="axis" x="${L - 6}" y="${Yv(v) + 3}" text-anchor="end">${v}°</text>`;
+  }
+  const jarak = rentang <= 30 ? 10 : rentang <= 60 ? 15 : 60;
+  const awalLabel = Math.ceil(x0 / (jarak * 60000)) * jarak * 60000;
+  for (let t = awalLabel; t <= now; t += jarak * 60000) {
+    const d = new Date(t);
+    h += `<text class="axis" x="${X(t)}" y="${H - 6}" text-anchor="middle">${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}</text>`;
+  }
+
+  const css = getComputedStyle(document.documentElement);
+  const cAcc = css.getPropertyValue('--accent').trim(), cOn = css.getPropertyValue('--on').trim(), cOnS = css.getPropertyValue('--on-soft').trim();
+
+  let target = '', area = '';
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i], q = pts[i + 1];
+    if (!p.g) continue;
+    const xa = Math.max(L, X(p.t)), xb = q ? X(q.t) : X(now);
+    area += `<rect x="${xa}" y="${T}" width="${Math.max(0, xb - xa)}" height="${H - T - B}" fill="${cOnS}"/>`;
+    target += `<line x1="${xa}" x2="${xb}" y1="${Yv(p.g)}" y2="${Yv(p.g)}" stroke="${cOn}" stroke-width="1.6" stroke-dasharray="4 4"/>`;
+  }
+  let d = '', pena = false;
+  pts.forEach((p) => {
+    if (p.s === null) { pena = false; return; }
+    d += (pena ? 'L' : 'M') + Math.max(L, X(p.t)).toFixed(1) + ' ' + Yv(p.s).toFixed(1);
+    pena = true;
+  });
+  const akhir = suhu[suhu.length - 1];
+  h = area + h + target + `<path d="${d}" fill="none" stroke="${cAcc}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>` +
+    `<circle cx="${X(akhir.t)}" cy="${Yv(akhir.s)}" r="3.5" fill="${cAcc}"/>` +
+    `<line id="cursor" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="${css.getPropertyValue('--faint').trim()}" stroke-width="1" visibility="hidden"/>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = h;
+  geo = { pts: suhu, X, Yv, L, R, W };
+}
+
+function tunjuk(e) {
+  if (!geo) return;
+  const r = $('chart').getBoundingClientRect();
+  const x = e.clientX - r.left;
+  let best = null, jarakMin = Infinity;
+  geo.pts.forEach((p) => { const dx = Math.abs(geo.X(p.t) - x); if (dx < jarakMin && geo.X(p.t) >= geo.L) { jarakMin = dx; best = p; } });
+  if (!best) return;
+  const px = geo.X(best.t), d = new Date(best.t);
+  const c = $('cursor');
+  c.setAttribute('x1', px); c.setAttribute('x2', px); c.setAttribute('visibility', 'visible');
+  const tip = $('tip');
+  tip.textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} · ${best.s.toFixed(1)}°C` + (best.g ? ` · Target ${best.g}°C` : '');
+  tip.classList.remove('hidden');
+  const w = tip.offsetWidth / 2;
+  tip.style.left = Math.min(geo.W - w, Math.max(w, px)) + 'px';
+}
+function lepas() { $('tip').classList.add('hidden'); const c = $('cursor'); if (c) c.setAttribute('visibility', 'hidden'); }
+
+function hubungkan(login, otomatis) {
   $('loginErr').textContent = '';
+  $('btnLogin').disabled = true;
+  gagalLogin = false;
   if (klien) { try { klien.end(true); } catch (e) {} }
-  const url = 'wss://' + login.host + ':8084/mqtt';
-  klien = mqtt.connect(url, {
-    username: login.user,
-    password: login.pass,
-    clientId: 'dash-' + Math.random().toString(16).slice(2, 10),
-    reconnectPeriod: 3000,
-    connectTimeout: 10000,
-    clean: true
+  klien = mqtt.connect('wss://' + HOST + ':8084/mqtt', {
+    username: login.user, password: login.pass,
+    clientId: 'web-' + Math.random().toString(16).slice(2, 10),
+    reconnectPeriod: 3000, connectTimeout: 10000, clean: true
   });
   klien.on('connect', () => {
-    klien.subscribe([TOPIK.state, TOPIK.sensor, TOPIK.online, TOPIK.cerah, TOPIK.malam]);
+    klien.subscribe(Object.values(TOPIK).filter((t) => t !== TOPIK.cmd));
+    $('btnLogin').disabled = false;
     $('login').classList.add('hidden');
     $('panel').classList.remove('hidden');
-    if ($('remember').checked) simpanLogin(login); else hapusLogin();
+    if ($('remember').checked || otomatis) simpanSesi(login); else hapusSesi();
     gambar();
+    gambarGrafik();
   });
-  klien.on('close', gambar);
+  klien.on('close', () => {
+    gambar();
+    if (!$('panel').classList.contains('hidden')) return;
+    $('btnLogin').disabled = false;
+    if (!gagalLogin && !$('loginErr').textContent) $('loginErr').textContent = 'Unable to reach the server.';
+  });
   klien.on('error', (e) => {
     const pesan = (e && e.message) ? e.message : String(e);
-    $('loginErr').textContent = 'Gagal terhubung: ' + pesan;
-    if (/not authorized|bad user|credentials/i.test(pesan)) hapusLogin();
+    if (/not authorized|bad user|credentials|auth/i.test(pesan)) {
+      gagalLogin = true;
+      hapusSesi();
+      try { klien.end(true); } catch (x) {}
+      klien = null;
+      $('panel').classList.add('hidden');
+      $('login').classList.remove('hidden');
+      $('btnLogin').disabled = false;
+      $('loginErr').textContent = 'Incorrect username or password.';
+    }
   });
   klien.on('message', (topik, isi) => {
     const teks = isi.toString();
     if (topik === TOPIK.state) {
       const s = bacaState(teks);
-      if (s) {
-        state = s;
-        targetSuhu = null;
-        menunggu = false;
-        clearTimeout(timerMenunggu);
-      }
+      if (s) { state = s; targetSuhu = null; menunggu = false; clearTimeout(timerMenunggu); gambarGrafik(); }
     } else if (topik === TOPIK.sensor) {
       const s = bacaSensor(teks);
-      if (s) { sensor = s; sensorAt = Date.now(); }
+      if (s) {
+        sensor = s; sensorAt = Date.now();
+        live.push({ t: sensorAt, s: s.suhu, g: state && state.power ? state.temp : 0 });
+        live = live.filter((p) => p.t > sensorAt - 3 * 3600000);
+        gambarGrafik();
+      }
+    } else if (topik === TOPIK.riwayat) {
+      const r = bacaRiwayat(teks, Date.now());
+      if (r) { riwayat = r; live = live.filter((p) => p.t > r[r.length - 1].t); gambarGrafik(); }
     } else if (topik === TOPIK.online) {
       alatOnline = teks.trim() === 'online';
+    } else if (topik === TOPIK.led) {
+      const l = bacaLed(teks);
+      if (l) { ledEfek = l.efek; maskManual = l.mask; }
     } else if (topik === TOPIK.cerah) {
       const n = Number(teks);
-      if (Number.isFinite(n)) { $('cerah').value = jepitCerah(n); $('cerahVal').textContent = jepitCerah(n); }
+      if (Number.isFinite(n)) { $('cerah').value = jepitCerah(n); $('cerahVal').textContent = jepitCerah(n) + '%'; }
     } else if (topik === TOPIK.malam) {
       $('malam').checked = teks.trim() === 'on';
     }
@@ -345,73 +532,83 @@ function hubungkan(login) {
 
 $('formLogin').addEventListener('submit', (e) => {
   e.preventDefault();
-  const host = $('host').value.trim().replace(/^(wss?|mqtts?):\/\//, '').replace(/[:\/].*$/, '');
-  const user = $('user').value.trim();
-  const pass = $('pass').value;
-  if (!host || !user || !pass) { $('loginErr').textContent = 'Isi ketiga kolom dulu.'; return; }
-  hubungkan({ host, user, pass });
+  const user = $('user').value.trim(), pass = $('pass').value;
+  if (!user || !pass) { $('loginErr').textContent = 'Enter your username and password.'; return; }
+  hubungkan({ user, pass }, false);
 });
 
-$('btnPower').addEventListener('click', () => {
-  if (!state) return;
-  kirim(perintahPower(!state.power));
-});
+$('btnPower').addEventListener('click', () => { if (state) kirim(state.power ? 'off' : 'on'); });
 
 function ubahSuhu(delta) {
   if (!state) return;
-  const dasar = targetSuhu !== null ? targetSuhu : state.temp;
-  targetSuhu = jepitSuhu(dasar + delta);
+  targetSuhu = jepitSuhu((targetSuhu !== null ? targetSuhu : state.temp) + delta);
   gambar();
   clearTimeout(timerSuhu);
-  timerSuhu = setTimeout(() => kirim(perintahSuhu(targetSuhu)), 700);
+  timerSuhu = setTimeout(() => kirim('temp=' + targetSuhu), 700);
 }
 $('btnMin').addEventListener('click', () => ubahSuhu(-1));
 $('btnPlus').addEventListener('click', () => ubahSuhu(1));
 
 $('cerah').addEventListener('input', () => {
   const n = jepitCerah(Number($('cerah').value));
-  $('cerahVal').textContent = n;
+  $('cerahVal').textContent = n + '%';
   clearTimeout(timerCerah);
-  timerCerah = setTimeout(() => {
-    if (klien && klien.connected) klien.publish(TOPIK.cerah, String(n), { retain: true });
-  }, 400);
+  timerCerah = setTimeout(() => { if (tersambung()) klien.publish(TOPIK.cerah, String(n), { retain: true }); }, 300);
 });
 $('malam').addEventListener('change', () => {
-  if (klien && klien.connected) klien.publish(TOPIK.malam, $('malam').checked ? 'on' : 'off', { retain: true });
+  if (tersambung()) klien.publish(TOPIK.malam, $('malam').checked ? 'on' : 'off', { retain: true });
 });
 
+document.querySelectorAll('#range button').forEach((b) => b.addEventListener('click', () => {
+  rentang = Number(b.dataset.r);
+  document.querySelectorAll('#range button').forEach((x) => x.classList.toggle('sel', x === b));
+  lepas();
+  gambarGrafik();
+}));
+$('chart').addEventListener('pointermove', tunjuk);
+$('chart').addEventListener('pointerdown', tunjuk);
+$('chart').addEventListener('pointerleave', lepas);
+
 $('btnLogout').addEventListener('click', () => {
-  hapusLogin();
+  hapusSesi();
   if (klien) { try { klien.end(true); } catch (e) {} klien = null; }
-  state = null; sensor = null; alatOnline = null; targetSuhu = null;
+  state = null; sensor = null; alatOnline = null; targetSuhu = null; riwayat = []; live = [];
   $('pass').value = '';
   $('panel').classList.add('hidden');
   $('login').classList.remove('hidden');
-  gambar();
 });
 
-buatChips($('modes'), MODE_NAMA, ['cool', 'dry', 'fan', 'heat', 'auto'], (k) => kirim(perintahMode(k)));
-buatChips($('fans'), KIPAS_NAMA, ['auto', 'quiet', '1', '2', '3', '4', '5'], (k) => kirim(perintahKipas(k)));
+buatSeg($('modes'), MODE, (k) => kirim('mode=' + k), IKON);
+buatSeg($('fans'), KIPAS, (k) => kirim('fan=' + k));
+buatSeg($('leds'), LED, (k) => { ledEfek = k; maskManual = [0, 0, 0]; kirimLed(k); gambar(); });
 
-buatChips($('leds'), LED_NAMA, ['normal', 'chase', 'napas', 'polisi', 'pesta', 'semua', 'mati'], (k) => {
-  maskManual = [0, 0, 0];
-  kirimLed(perintahLed(k));
-  gambar();
-});
-buatChips($('ledManual'), LED_MANUAL_NAMA, ['0', '1', '2'], (i) => {
-  maskManual[i] = maskManual[i] ? 0 : 1;
-  kirimLed(perintahManual(maskManual));
-  gambar();
+const WARNA = ['var(--red)', 'var(--yellow)', 'var(--green)'];
+Object.keys(MANUAL).forEach((i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'ledbtn';
+  b.dataset.k = i;
+  b.style.color = WARNA[i];
+  b.innerHTML = '<span class="sw" style="background:currentColor"></span><span style="color:var(--ink)">' + MANUAL[i] + '</span>';
+  b.addEventListener('click', () => {
+    if (ledEfek !== 'manual') maskManual = [0, 0, 0];
+    maskManual[i] = maskManual[i] ? 0 : 1;
+    ledEfek = 'manual';
+    kirimLed(perintahManual(maskManual));
+    gambar();
+  });
+  $('ledManual').appendChild(b);
 });
 
-const tersimpan = bacaLogin();
-$('host').value = tersimpan && tersimpan.host ? tersimpan.host : HOST_DEFAULT;
-if (tersimpan) {
-  $('user').value = tersimpan.user || '';
-  $('pass').value = tersimpan.pass || '';
-  if (tersimpan.host && tersimpan.user && tersimpan.pass) hubungkan(tersimpan);
+window.addEventListener('resize', gambarGrafik);
+const sesi = bacaSesi();
+if (sesi && sesi.user && sesi.pass) {
+  $('user').value = sesi.user;
+  $('pass').value = sesi.pass;
+  hubungkan(sesi, true);
 }
 setInterval(gambar, 1000);
+setInterval(gambarGrafik, 30000);
 gambar();
 </script>
 </body>
