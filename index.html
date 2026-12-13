@@ -120,6 +120,19 @@ header h1{font-size:21px;font-weight:650;margin:0}
 .grid4 button{padding:9px 4px;border-radius:10px;border:1px solid var(--line);background:var(--chip);font-size:13px;font-weight:500;color:var(--muted)}
 .grid4 button.sel{background:var(--accent);border-color:var(--accent);color:#fff}
 .grid4 button:disabled{opacity:.45}
+.jrow{padding:14px 0;border-top:1px solid var(--line)}
+.jrow:first-child{border-top:0;padding-top:0}
+.jrow:last-child{padding-bottom:0}
+.jhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.jhead b{display:block;font-size:15px;font-weight:600}
+.jhead small{display:block;font-size:12px;color:var(--muted);line-height:1.35}
+.jbody{display:flex;align-items:center;gap:10px;margin-top:12px;transition:opacity .2s}
+.jrow.off .jbody{opacity:.45}
+.jbody input[type=time]{flex:none;width:122px;padding:8px 8px;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:10px;font-variant-numeric:tabular-nums}
+.hari{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.hari button{aspect-ratio:1;max-width:30px;width:100%;justify-self:center;border-radius:50%;border:1px solid var(--line);background:var(--chip);font-size:12px;font-weight:600;color:var(--muted);padding:0}
+.hari button.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.hari button:disabled,.jbody input:disabled{opacity:.5}
 .foot{display:flex;justify-content:center;margin-top:6px}
 .link{background:none;border:0;color:var(--muted);font-size:14px;padding:10px}
 </style>
@@ -176,6 +189,7 @@ header h1{font-size:21px;font-weight:650;margin:0}
         <h3>Fan speed</h3>
         <div class="seg" id="fans"></div>
       </div>
+      <div class="toggle"><span>Swing</span><label class="switch"><input id="swing" type="checkbox" disabled><span></span></label></div>
     </div>
 
     <div class="tiles">
@@ -193,6 +207,11 @@ header h1{font-size:21px;font-weight:650;margin:0}
       </div>
       <div class="chart" id="chart"><svg id="svg"></svg><div class="tip hidden" id="tip"></div><div class="empty" id="empty">No data yet</div></div>
       <div class="legend"><span><i></i>Room</span><span><i class="t"></i>Target</span><span><i class="a"></i>AC on</span></div>
+    </div>
+
+    <div class="card">
+      <h2 class="title">Schedule</h2>
+      <div id="jadwal"></div>
     </div>
 
     <div class="card">
@@ -230,7 +249,13 @@ const HOST = 'gef7822a.ala.asia-southeast1.emqxsl.com';
 const TOPIK = { cmd: 'rumah/ac/cmd', state: 'rumah/ac/state', sensor: 'rumah/ac/sensor',
   r1h: 'rumah/ac/riwayat/1h', r1d: 'rumah/ac/riwayat/1d', r7d: 'rumah/ac/riwayat/7d',
   online: 'rumah/ac/online', led: 'rumah/ac/led', cerah: 'rumah/ac/ledcerah', malam: 'rumah/ac/ledmalam',
-  anim: 'rumah/ac/animasi', maskot: 'rumah/ac/maskot' };
+  anim: 'rumah/ac/animasi', maskot: 'rumah/ac/maskot', jadwal: 'rumah/ac/jadwal', alarm: 'rumah/ac/alarm' };
+const HARI = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const ATURAN = {
+  nyala: { judul: 'Turn on', ket: 'Device sends ON at this time', jam: '17:00', hari: [1, 1, 1, 1, 1, 1, 1] },
+  mati: { judul: 'Turn off', ket: 'Device sends OFF at this time', jam: '23:00', hari: [1, 1, 1, 1, 1, 1, 1] },
+  alarm: { judul: 'Alarm', ket: 'AC turns off and beeps every second until you press the button (max 30 min)', jam: '06:00', hari: [1, 1, 1, 1, 1, 0, 0] }
+};
 const EKSPRESI = { auto: 'Auto', happy: 'Happy', cool: 'Cool', sleepy: 'Sleepy', surprised: 'Surprised', angry: 'Angry', sad: 'Sad', love: 'Love' };
 const MODE = { cool: 'Cool', dry: 'Dry', fan: 'Fan' };
 const MODE_KODE = { 2: 'dry', 3: 'cool', 6: 'fan' };
@@ -244,9 +269,17 @@ function bacaState(teks) {
     const o = JSON.parse(teks);
     const temp = Number(o.temp);
     if (!Number.isFinite(temp)) return null;
-    return { power: !!o.power, temp, mode: MODE_KODE[o.mode] || null, kipas: KIPAS[o.fan] ? String(o.fan) : null };
+    return { power: !!o.power, temp, mode: MODE_KODE[o.mode] || null, kipas: KIPAS[o.fan] ? String(o.fan) : null, swing: !!o.swing };
   } catch (e) { return null; }
 }
+
+function bacaAturan(teks, bawaan) {
+  const t = String(teks || '').trim();
+  const m = /^(!?)(\d\d:\d\d)(?:@([01]{7}))?$/.exec(t);
+  if (!m) return { aktif: false, jam: bawaan.jam, hari: bawaan.hari.slice() };
+  return { aktif: !m[1], jam: m[2], hari: m[3] ? m[3].split('').map(Number) : [1, 1, 1, 1, 1, 1, 1] };
+}
+function tulisAturan(a) { return (a.aktif && a.hari.some(Boolean) ? '' : '!') + a.jam + '@' + a.hari.join(''); }
 
 function bacaSensor(teks) {
   try {
@@ -337,6 +370,8 @@ let targetSuhu = null, timerSuhu = null, menunggu = false, timerMenunggu = null,
 let ledEfek = 'normal', maskManual = [0, 0, 0];
 let seri = { r1h: [], r1d: [], r7d: [] }, live = [], rentang = 60, gagalLogin = false;
 let animasi = false, ekspresi = 'auto';
+let aturan = {}, timerAturan = null;
+Object.keys(ATURAN).forEach((k) => { aturan[k] = bacaAturan('', ATURAN[k]); });
 
 function simpanSesi(o) { try { localStorage.setItem(KUNCI, JSON.stringify(o)); } catch (e) {} }
 function bacaSesi() { try { return JSON.parse(localStorage.getItem(KUNCI) || 'null'); } catch (e) { return null; } }
@@ -399,6 +434,17 @@ function gambar() {
   $('cerah').disabled = !on;
   $('malam').disabled = !on;
   $('anim').disabled = !on;
+  $('swing').disabled = !siap;
+  if (!menunggu) $('swing').checked = !!(state && state.swing);
+  Object.keys(ATURAN).forEach((k) => {
+    const row = $('j-' + k), a = aturan[k];
+    row.classList.toggle('off', !a.aktif);
+    row.querySelectorAll('input, button').forEach((el) => { el.disabled = !on; });
+    row.querySelector('input[type=checkbox]').checked = a.aktif;
+    const jam = row.querySelector('input[type=time]');
+    if (document.activeElement !== jam) jam.value = a.jam;
+    row.querySelectorAll('.hari button').forEach((b, i) => b.classList.toggle('sel', !!a.hari[i]));
+  });
   document.querySelectorAll('#ekspresi button').forEach((b) => { b.disabled = !on || animasi; b.classList.toggle('sel', ekspresi === b.dataset.k); });
 
   const basi = !sensor || Date.now() - sensorAt > 40000;
@@ -568,6 +614,12 @@ function hubungkan(login, otomatis) {
     } else if (topik === TOPIK.maskot) {
       const e = teks.trim().toLowerCase();
       if (EKSPRESI[e]) ekspresi = e;
+    } else if (topik === TOPIK.jadwal) {
+      const [a, b] = teks.split('|');
+      aturan.nyala = bacaAturan(a, ATURAN.nyala);
+      aturan.mati = bacaAturan(b, ATURAN.mati);
+    } else if (topik === TOPIK.alarm) {
+      aturan.alarm = bacaAturan(teks, ATURAN.alarm);
     } else if (topik === TOPIK.online) {
       alatOnline = teks.trim() === 'online';
     } else if (topik === TOPIK.led) {
@@ -600,6 +652,30 @@ function ubahSuhu(delta) {
   timerSuhu = setTimeout(() => kirim('temp=' + targetSuhu), 700);
 }
 $('btnMin').addEventListener('click', () => ubahSuhu(-1));
+$('swing').addEventListener('change', () => kirim('swing=' + ($('swing').checked ? 'on' : 'off')));
+
+function simpanAturan() {
+  gambar();
+  clearTimeout(timerAturan);
+  timerAturan = setTimeout(() => {
+    if (!tersambung()) return;
+    klien.publish(TOPIK.jadwal, tulisAturan(aturan.nyala) + '|' + tulisAturan(aturan.mati), { retain: true });
+    klien.publish(TOPIK.alarm, tulisAturan(aturan.alarm), { retain: true });
+  }, 600);
+}
+Object.keys(ATURAN).forEach((k) => {
+  const row = document.createElement('div');
+  row.className = 'jrow';
+  row.id = 'j-' + k;
+  row.innerHTML = '<div class="jhead"><div><b>' + ATURAN[k].judul + '</b><small>' + ATURAN[k].ket + '</small></div>' +
+    '<label class="switch"><input type="checkbox" disabled><span></span></label></div>' +
+    '<div class="jbody"><input type="time" disabled><div class="hari">' +
+    HARI.map((h) => '<button type="button" disabled>' + h + '</button>').join('') + '</div></div>';
+  row.querySelector('input[type=checkbox]').addEventListener('change', (e) => { aturan[k].aktif = e.target.checked; simpanAturan(); });
+  row.querySelector('input[type=time]').addEventListener('change', (e) => { if (e.target.value) { aturan[k].jam = e.target.value.slice(0, 5); simpanAturan(); } });
+  row.querySelectorAll('.hari button').forEach((b, i) => b.addEventListener('click', () => { aturan[k].hari[i] = aturan[k].hari[i] ? 0 : 1; simpanAturan(); }));
+  $('jadwal').appendChild(row);
+});
 $('btnPlus').addEventListener('click', () => ubahSuhu(1));
 
 $('cerah').addEventListener('input', () => {
