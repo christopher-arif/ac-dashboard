@@ -120,6 +120,14 @@ header h1{font-size:21px;font-weight:650;margin:0}
 .grid4 button{padding:9px 4px;border-radius:10px;border:1px solid var(--line);background:var(--chip);font-size:13px;font-weight:500;color:var(--muted)}
 .grid4 button.sel{background:var(--accent);border-color:var(--accent);color:#fff}
 .grid4 button:disabled{opacity:.45}
+.alarmbar{display:flex;align-items:center;gap:14px;border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.alarmbar.hidden{display:none}
+.alarmbar .ikon{font-size:28px;animation:goyang .25s ease-in-out infinite alternate}
+.alarmbar b{display:block;font-size:16px}
+.alarmbar small{display:block;font-size:12px;color:var(--muted)}
+.alarmbar div{flex:1}
+#btnStopAlarm{flex:none;padding:10px 16px;border:0;border-radius:12px;background:var(--red);color:#fff;font-size:15px;font-weight:600}
+@keyframes goyang{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
 .jgrup{padding:14px 0;border-top:1px solid var(--line)}
 .jgrup:first-child{border-top:0;padding-top:0}
 .jgrup:last-child{padding-bottom:0}
@@ -169,6 +177,12 @@ header h1{font-size:21px;font-weight:650;margin:0}
         <span class="pill" id="pDevice"><span class="dot"></span><span>Device</span></span>
       </div>
     </header>
+
+    <div class="card alarmbar hidden" id="alarmBar">
+      <span class="ikon">⏰</span>
+      <div><b>Alarm ringing</b><small>AC is beeping every second</small></div>
+      <button type="button" id="btnStopAlarm">Stop</button>
+    </div>
 
     <div class="card">
       <div class="hero">
@@ -258,7 +272,7 @@ const HARI = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 const ATURAN = {
   nyala: { judul: 'Turn on', ket: 'Device sends ON at this time', jam: '17:00', hari: [1, 1, 1, 1, 1, 1, 1] },
   mati: { judul: 'Turn off', ket: 'Device sends OFF at this time', jam: '23:00', hari: [1, 1, 1, 1, 1, 1, 1] },
-  alarm: { judul: 'Alarm', ket: 'AC turns off and beeps every second until you press the button', jam: '06:00', hari: [1, 1, 1, 1, 1, 0, 0] }
+  alarm: { judul: 'Alarm', ket: 'AC turns off and beeps every second until you press the button (max 30 min)', jam: '06:00', hari: [1, 1, 1, 1, 1, 0, 0] }
 };
 const EKSPRESI = { auto: 'Auto', happy: 'Happy', cool: 'Cool', sleepy: 'Sleepy', surprised: 'Surprised', angry: 'Angry', sad: 'Sad', love: 'Love' };
 const MODE = { cool: 'Cool', dry: 'Dry', fan: 'Fan' };
@@ -273,7 +287,7 @@ function bacaState(teks) {
     const o = JSON.parse(teks);
     const temp = Number(o.temp);
     if (!Number.isFinite(temp)) return null;
-    return { power: !!o.power, temp, mode: MODE_KODE[o.mode] || null, kipas: KIPAS[o.fan] ? String(o.fan) : null, swing: !!o.swing };
+    return { power: !!o.power, temp, mode: MODE_KODE[o.mode] || null, kipas: KIPAS[o.fan] ? String(o.fan) : null, swing: !!o.swing, alarm: !!o.alarm };
   } catch (e) { return null; }
 }
 
@@ -440,6 +454,7 @@ function gambar() {
   $('malam').disabled = !on;
   $('anim').disabled = !on;
   $('swing').disabled = !siap;
+  $('alarmBar').classList.toggle('hidden', !(siap && state.alarm));
   if (!menunggu) $('swing').checked = !!(state && state.swing);
   document.querySelectorAll('#jadwal button, #jadwal input').forEach((el) => { el.disabled = !on; });
   Object.keys(ATURAN).forEach((k) => { if (aturan[k].length >= MAKS_ATURAN) $('j-' + k).querySelector('.tambah').disabled = true; });
@@ -652,6 +667,7 @@ function ubahSuhu(delta) {
   timerSuhu = setTimeout(() => kirim('temp=' + targetSuhu), 700);
 }
 $('btnMin').addEventListener('click', () => ubahSuhu(-1));
+$('btnStopAlarm').addEventListener('click', () => kirim('alarm=stop'));
 $('swing').addEventListener('change', () => kirim('swing=' + ($('swing').checked ? 'on' : 'off')));
 
 function simpanAturan() {
